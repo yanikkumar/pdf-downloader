@@ -50,10 +50,11 @@
                 <div class="w-3 h-3 bg-emerald-500 rounded-full animate-pulse"></div>
                 <span class="text-emerald-400 font-medium text-sm">NEW: Real-time Progress + Smart Naming</span>
             </div>
-            <h2 class="text-6xl font-bold leading-none mb-4">Download 100s of PDFs<br>from CSV in seconds</h2>
+            <h2 class="text-6xl font-bold leading-none mb-4">Download <span class="text-emerald-400">100s of
+                    PDFs</span><br>from CSV in seconds</h2>
             <p class="text-xl text-zinc-400 max-w-2xl mx-auto">
-                Just upload your CSV with PDF links → Watch realtime progress → All files saved with clean candidate
-                names in <span class="font-mono text-emerald-400">downloads/</span>
+                Just upload your CSV with PDF links → Watch realtime progress → All files saved with clean
+                names
             </p>
         </div>
 
