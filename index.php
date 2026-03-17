@@ -28,7 +28,7 @@
                 </div>
             </div>
             <div class="flex gap-3">
-                <a href="https://github.com/yanikkumar/csv-pdf-downloader" target="_blank"
+                <a href="https://github.com/yanikkumar/pdf-downloader" target="_blank"
                     class="px-6 py-3 bg-emerald-600 hover:bg-emerald-700 rounded-2xl font-medium flex items-center gap-2 transition">
                     <i class="fas fa-star"></i>Project On Github
                 </a>
@@ -156,6 +156,14 @@
             </div>
         </div>
 
+        <!-- DOWNLOAD ZIP LOADING SPINNER -->
+        <div id="zip-loading-modal" class="hidden fixed inset-0 bg-black/80 flex items-center justify-center z-50">
+            <div class="flex flex-col items-center gap-4">
+                <div class="w-16 h-16 border-4 border-emerald-500 border-t-transparent rounded-full animate-spin"></div>
+                <p class="text-xl font-medium text-white">Preparing your ZIP... Please wait</p>
+            </div>
+        </div>
+
         <!-- HOW TO USE MODAL -->
         <div id="how-to-use-modal" class="hidden fixed inset-0 bg-black/80 flex items-center justify-center z-50">
             <div class="bg-zinc-900 rounded-3xl max-w-2xl w-full mx-4 max-h-[85vh] overflow-hidden">
@@ -244,8 +252,9 @@
                     </table>
                 </div>
                 <div class="p-6 border-t border-zinc-700 text-center text-xs text-zinc-500">
-                    All files saved permanently in the <span class="font-mono text-emerald-400">downloads/</span> folder
-                    on your server
+                    All files saved permanently in the <span
+                        class="font-mono text-emerald-400">downloads_sessionId/</span> folder
+                    on server
                 </div>
             </div>
         </div>

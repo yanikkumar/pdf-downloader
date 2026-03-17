@@ -2,6 +2,7 @@
 let allLinks = [];
 let downloadedCount = 0;
 let failedCount = 0;
+let hasDownloadedFiles = false;
 
 /**
  * Download sample CSV file
@@ -201,8 +202,10 @@ async function startDownloads() {
   document.getElementById("completed-section").classList.remove("hidden");
   document.getElementById("summary-text").innerHTML = `
         ${downloadedCount} downloaded • ${failedCount} failed<br>
-        <span class="font-mono text-emerald-400">downloads/</span> folder updated
+        Click on <span class="font-mono text-emerald-400">New CSV</span> button to clear your files
     `;
+
+  hasDownloadedFiles = true;
 
   // Auto show files after 800ms
   setTimeout(() => {
@@ -231,9 +234,21 @@ function downloadZipFile() {
   const formData = new FormData();
   formData.append("action", "download_zip");
 
+  // Show loading spinner
+  document.getElementById("zip-loading-modal").classList.remove("hidden");
+
   fetch(window.location.href, { method: "POST", body: formData })
     .then((res) => {
-      if (!res.ok) throw new Error("Download failed");
+      // Handle error status codes
+      if (res.status === 508) {
+        throw new Error("Bandwidth exhausted. Please try after sometime.");
+      }
+      if (res.status === 503) {
+        throw new Error("Bandwidth exhausted. Please try after sometime.");
+      }
+      if (!res.ok) {
+        throw new Error(`Server error: ${res.status}`);
+      }
       return res.blob();
     })
     .then((blob) => {
@@ -246,9 +261,27 @@ function downloadZipFile() {
         ".zip";
       a.click();
       URL.revokeObjectURL(url);
+
+      // Hide loading spinner
+      document.getElementById("zip-loading-modal").classList.add("hidden");
+
+      // After download, ask to delete files from server
+      setTimeout(() => {
+        if (confirm("Delete all downloaded files from the server?")) {
+          resetApp();
+        }
+      }, 500);
     })
     .catch((e) => {
-      alert("Failed to download ZIP: " + e.message);
+      // Hide loading spinner on error
+      document.getElementById("zip-loading-modal").classList.add("hidden");
+
+      const errorMsg = e.message || "Unknown error";
+      if (errorMsg.includes("Bandwidth exhausted")) {
+        alert(errorMsg);
+      } else {
+        alert("Failed to download ZIP: " + errorMsg);
+      }
       console.log(e);
     });
 }
@@ -354,8 +387,24 @@ function toggleTheme() {
  * Initialize event listeners on page load
  */
 document.addEventListener("DOMContentLoaded", function () {
+  // Clean up previous downloads first
+  const formData = new FormData();
+  formData.append("action", "delete_all_files");
+  fetch(window.location.href, { method: "POST", body: formData }).catch(
+    () => {},
+  );
+
   initializeTheme();
   initDragDrop();
+
+  // Warn before closing/refreshing if files were downloaded
+  window.addEventListener("beforeunload", (e) => {
+    if (hasDownloadedFiles) {
+      const message = "Delete all downloaded files before closing?";
+      e.returnValue = message;
+      return message;
+    }
+  });
 
   // Keyboard ESC for modals
   document.addEventListener("keydown", (e) => {
